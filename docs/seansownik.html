@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Seansownik — mobilna aplikacja Pawła Karolaka do prowadzenia prywatnej listy filmów i seriali.">
+  <meta name="description" content="Co Na Seans — mobilna aplikacja Pawła Karolaka do prowadzenia prywatnej listy filmów i seriali.">
   <meta name="theme-color" content="#171923">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Seansownik — aplikacja mobilna Pawła Karolaka">
-  <meta property="og:description" content="Case study lokalnej biblioteki filmów i seriali: TMDB API, prywatne dane i 13 testów automatycznych.">
-  <meta property="og:image" content="https://pendulumpl.github.io/seansownik-portfolio/screenshots/01-home-library.jpg">
+  <meta property="og:title" content="Co Na Seans — aplikacja mobilna Pawła Karolaka">
+  <meta property="og:description" content="Case study Co Na Seans: osobista lista filmów i seriali, TMDB, rekomendacje oraz pilotaż repertuaru kin w Łodzi.">
+  <meta property="og:image" content="https://pendulumpl.github.io/seansownik-portfolio/screenshots/co-na-seans-start.webp">
   <meta property="og:url" content="https://pendulumpl.github.io/seansownik-portfolio/seansownik.html">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Seansownik — aplikacja mobilna Pawła Karolaka</title>
+  <title>Co Na Seans — aplikacja mobilna Pawła Karolaka</title>
   <style>
     :root{color-scheme:light;--ink:#171923;--paper:#f4f5f8;--card:#fff;--muted:#686e7a;--line:#dfe2e9;--accent:#ffc43d;--blue:#0d6e8a;--shadow:0 24px 70px rgba(23,25,35,.12)}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}a{color:inherit}img{display:block;max-width:100%}.wrap{width:min(1120px,calc(100% - 36px));margin-inline:auto}
@@ -37,35 +37,35 @@
     <div class="nav-links"><a href="index.html">Portfolio</a><a href="#funkcje">Funkcje</a><a href="#warsztat">Warsztat</a><a href="myszy.html">Myszy</a><a href="https://github.com/PendulumPL/seansownik-portfolio">GitHub ↗</a></div>
   </nav>
   <div class="project-switcher" aria-label="Wybór projektu">
-    <a class="project-choice active" href="seansownik.html#top" aria-current="page"><span><small>Projekt własny · Android</small><strong>Seansownik</strong><p>Prywatna biblioteka filmów i seriali</p></span><span class="arrow" aria-hidden="true">→</span></a>
+    <a class="project-choice active" href="seansownik.html#top" aria-current="page"><span><small>Projekt własny · Android</small><strong>Co Na Seans</strong><p>Prywatna biblioteka filmów i seriali</p></span><span class="arrow" aria-hidden="true">→</span></a>
     <a class="project-choice" href="myszy.html"><span><small>Projekt 02 · Android</small><strong>Myszy</strong><p>Wspólne rozliczenia dla dwóch osób</p></span><span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <main id="top">
     <header class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Projekt mobilny · Android</p>
-        <h1>Co dziś oglądamy?</h1>
-        <p class="lead">Seansownik porządkuje prywatną listę filmów i seriali — bez konta, bez reklam i bez wysyłania notatek na własny serwer.</p>
-        <div class="actions"><a class="button primary" href="https://seansownik-web-myszo.pabloxds.chatgpt.site/demo" target="_blank" rel="noopener noreferrer">Wypróbuj demo ↗</a><a class="button" href="#ekrany">Zobacz ekrany</a><a class="button" href="https://github.com/PendulumPL/seansownik-portfolio">Kod na GitHubie</a></div>
+        <h1>Co Na Seans</h1>
+        <p class="lead">Co Na Seans porządkuje prywatną listę filmów i seriali — bez konta, bez reklam i bez wysyłania notatek na własny serwer.</p>
+        <div class="actions"><a class="button primary" href="https://seansownik-web-myszo.pabloxds.chatgpt.site/demo" target="_blank" rel="noopener noreferrer">Wypróbuj demo ↗</a><a class="button" href="https://seansownik-web-myszo.pabloxds.chatgpt.site" target="_blank" rel="noopener noreferrer">Otwórz wersję web ↗</a><a class="button" href="https://play.google.com/store/apps/details?id=pl.pendulum.seansownik" target="_blank" rel="noopener noreferrer">Google Play ↗</a></div>
         <p class="status">Demo działa w przeglądarce, niezależnie od aplikacji na Androida. Testowe wpisy znikają po 10 minutach lub zamknięciu karty.</p>
-        <p class="status"><span>Wersja 0.2.1</span> · działające MVP · przygotowane do testów Google Play</p>
+        <p class="status"><span>Android w testach zamkniętych Google Play</span> · wersja w przeglądarce na iPhone’a i komputer</p>
       </div>
-      <div class="hero-visual" aria-label="Podgląd aplikacji Seansownik"><div class="phone"><img src="screenshots/01-home-library.jpg" alt="Ekran główny Seansownika z prywatną biblioteką filmów i seriali"></div></div>
+      <div class="hero-visual" aria-label="Podgląd aplikacji Co Na Seans"><div class="phone"><img src="screenshots/co-na-seans-start.webp" alt="Ekran Start aplikacji Co Na Seans z kinową kurtyną"></div></div>
     </header>
     <section aria-labelledby="historia-title">
       <div class="section-head"><h2 id="historia-title">Mały problem, pełny produkt.</h2><p>Projekt zaczął się od potrzeby prowadzenia wspólnej, czytelnej listy. Kolejne funkcje powstawały podczas prawdziwego używania aplikacji i rozmów z testerką — nie z gotowej listy wymagań.</p></div>
       <div class="story-grid">
-        <article class="story"><h3>Od pomysłu do instalowalnej aplikacji</h3><p>Seansownik wyszukuje tytuły w TMDB, zapisuje status oglądania, platformę, ocenę i notatkę. Dane zostają na telefonie, a użytkownik może sam wykonać kopię i później ją przywrócić. Projekt przeszedł od jednego dużego prototypu do MVP z wydzieloną logiką, testami, CI i produkcyjnym pakietem Android App Bundle.</p></article>
-        <div class="metrics" aria-label="Najważniejsze liczby projektu"><div class="metric"><strong>13</strong><span>testów automatycznych logiki</span></div><div class="metric"><strong>3</strong><span>statusy oglądania i filtry platform</span></div><div class="metric"><strong>0</strong><span>kont, reklam i zewnętrznej analityki</span></div></div>
+        <article class="story"><h3>Od pomysłu do instalowalnej aplikacji</h3><p>Co Na Seans wyszukuje tytuły w TMDB, zapisuje status oglądania, platformę, ocenę i notatkę. Dane zostają na telefonie, a użytkownik może sam wykonać kopię i później ją przywrócić. Projekt przeszedł od jednego dużego prototypu do MVP z wydzieloną logiką, testami, CI i produkcyjnym pakietem Android App Bundle.</p></article>
+        <div class="metrics" aria-label="Najważniejsze liczby projektu"><div class="metric"><strong>PL / EN</strong><span>języki aplikacji na Androida</span></div><div class="metric"><strong>3</strong><span>statusy oglądania i filtry platform</span></div><div class="metric"><strong>Łódź</strong><span>pilotaż zakładki Kino</span></div></div>
       </div>
     </section>
     <section id="ekrany" aria-labelledby="ekrany-title">
-      <div class="section-head"><h2 id="ekrany-title">Prawdziwe ekrany.</h2><p>Zrzuty pochodzą z działającej wersji na Androidzie. Pokazują bibliotekę, wyniki TMDB, filtrowanie oraz edycję wpisu — nie makiety projektowe.</p></div>
+      <div class="section-head"><h2 id="ekrany-title">Prawdziwe ekrany.</h2><p>Zrzuty z wersji testowej na Androidzie. Pokazują ekran Start, bibliotekę, losowanie oraz pilotaż zakładki Kino.</p></div>
       <div class="screens">
-        <figure class="screen"><img src="screenshots/01-home-library.jpg" alt="Biblioteka filmów i seriali w Seansowniku" loading="lazy"><figcaption>Biblioteka użytkownika</figcaption></figure>
-        <figure class="screen"><img src="screenshots/02-tmdb-search.jpg" alt="Wyniki wyszukiwania filmu Diuna w TMDB" loading="lazy"><figcaption>Wyszukiwanie w TMDB</figcaption></figure>
-        <figure class="screen"><img src="screenshots/03-platform-filter.png" alt="Lista obejrzanych tytułów filtrowana według platformy" loading="lazy"><figcaption>Filtrowanie listy</figcaption></figure>
-        <figure class="screen"><img src="screenshots/04-rating-and-note.png" alt="Edycja oceny, notatki i platformy wybranego serialu" loading="lazy"><figcaption>Ocena i prywatna notatka</figcaption></figure>
+        <figure class="screen"><img src="screenshots/co-na-seans-start.webp" alt="Start z kinową kurtyną i propozycjami filmów" loading="lazy"><figcaption>Start</figcaption></figure>
+        <figure class="screen"><img src="screenshots/co-na-seans-lista.webp" alt="Zapisane filmy i seriale na ekranie Moja lista" loading="lazy"><figcaption>Moja lista</figcaption></figure>
+        <figure class="screen"><img src="screenshots/co-na-seans-losowanie.webp" alt="Propozycja filmu wylosowanego z listy" loading="lazy"><figcaption>Losowanie filmu</figcaption></figure>
+        <figure class="screen"><img src="screenshots/co-na-seans-kino.webp" alt="Zakładka Kino z repertuarem Łodzi i premierami" loading="lazy"><figcaption>Kino · pilotaż w Łodzi</figcaption></figure>
       </div>
     </section>
     <section id="funkcje" aria-labelledby="funkcje-title">
@@ -73,10 +73,13 @@
       <div class="features">
         <article class="feature"><span class="number">01</span><h3>Wyszukiwanie</h3><p>Filmy i seriale z TMDB, polskie tytuły, rok produkcji, typ i plakat oraz obsługa braku wyników.</p></article>
         <article class="feature"><span class="number">02</span><h3>Własna biblioteka</h3><p>Status „Obejrzane”, „W trakcie” lub „Do obejrzenia”, ocena co pół punktu i prywatna notatka.</p></article>
-        <article class="feature"><span class="number">03</span><h3>Platformy</h3><p>Filtrowanie według serwisu streamingowego oraz osobne numerowanie obejrzanych pozycji dla każdej platformy.</p></article>
+        <article class="feature"><span class="number">03</span><h3>Platformy</h3><p>Na Androidzie użytkownik wybiera swoje serwisy streamingowe. Może filtrować listę i losować tytuły z wybranych platform.</p></article>
         <article class="feature"><span class="number">04</span><h3>Ochrona przed błędem</h3><p>Wykrywanie duplikatów, cofnięcie przypadkowego usunięcia i komunikaty o problemach z zapisem lub siecią.</p></article>
         <article class="feature"><span class="number">05</span><h3>Kopia danych</h3><p>Eksport listy do JSON oraz bezpieczny import, który najpierw sprawdza format i nie nadpisuje danych uszkodzonym plikiem.</p></article>
-        <article class="feature"><span class="number">06</span><h3>Local-first</h3><p>Lista działa bez konta i pozostaje w pamięci telefonu. Internet jest potrzebny wyłącznie podczas wyszukiwania w TMDB.</p></article>
+        <article class="feature"><span class="number">06</span><h3>Local-first</h3><p>Lista działa bez konta i pozostaje w pamięci telefonu. Internet jest potrzebny m.in. do wyszukiwania i pobierania danych o filmach. Wersja przeglądarkowa trzyma własną listę na urządzeniu.</p></article>
+        <article class="feature"><h3>Co obejrzeć dziś?</h3><p>Android podpowiada filmy z TMDB na podstawie oglądanych tytułów albo losuje coś z listy do obejrzenia.</p></article>
+        <article class="feature"><h3>Kino w Łodzi</h3><p>W pilotażowej zakładce można przejść do godzin seansów na wybrany dzień i sprawdzić premiery w Polsce.</p></article>
+        <article class="feature"><h3>Kinowy kompan</h3><p>Użytkownik wybiera postać, a zapisane tytuły budują jego kinowy postęp.</p></article>
       </div>
     </section>
     <section id="warsztat" aria-labelledby="warsztat-title">
@@ -85,7 +88,7 @@
         <article class="decision"><h3>Dlaczego lokalny zapis?</h3><p>Brak logowania skraca drogę do pierwszego użycia i ogranicza ilość danych powierzanych autorowi. Kosztem jest brak automatycznej synchronizacji między urządzeniami.</p></article>
         <article class="decision"><h3>Po co testy?</h3><p>Testy chronią najbardziej ryzykowną logikę: import kopii, wykrywanie duplikatów, mapowanie TMDB oraz kolejność numerowania obejrzanych tytułów.</p></article>
         <article class="decision"><h3>Jak wykorzystałem AI?</h3><p>AI wspierało implementację, analizę błędów i refaktoryzację. Kierunek produktu, wybór funkcji, testowanie na urządzeniu i decyzje o kolejnych poprawkach wynikały z mojego procesu i informacji od użytkowniczki.</p></article>
-        <article class="decision limit"><h3>Co wymaga dalszej pracy?</h3><p>Główny ekran nadal jest zbyt dużym komponentem. Kolejne sensowne kroki to podział na mniejsze komponenty i hooki, migracja do TypeScript oraz testy interfejsu.</p></article>
+        <article class="decision limit"><h3>Co wymaga dalszej pracy?</h3><p>W przygotowaniu jest pięć motywów kolorystycznych z różnymi kurtynami. Kolejne testy obejmują wybór motywu po aktualizacji oraz czytelność interfejsu przy większej czcionce.</p></article>
       </div>
       <div class="stack" aria-label="Technologie użyte w projekcie"><span class="pill">React Native</span><span class="pill">Expo</span><span class="pill">JavaScript</span><span class="pill">AsyncStorage</span><span class="pill">TMDB API</span><span class="pill">Node Test Runner</span><span class="pill">GitHub Actions</span><span class="pill">EAS Build</span></div>
     </section>
@@ -97,10 +100,10 @@
       </div>
     </section>
     <section aria-labelledby="autor-title">
-      <div class="author-card"><img class="author-photo" src="author-pawel-karolak.png" alt="Paweł Karolak — autor aplikacji Seansownik"><div><p class="eyebrow">Autor projektu</p><h2 id="autor-title">Paweł Karolak</h2><p>Łączę znajomość procesów e-commerce z praktycznym budowaniem narzędzi i automatyzacji. Seansownik jest projektem, na którym uczę się świadomego tworzenia produktu — od potrzeby użytkownika, przez iteracje i testy, po dystrybucję aplikacji.</p></div><div class="author-actions"><a class="button primary" href="https://www.linkedin.com/in/pawel-karolak-lodz/">Profil LinkedIn ↗</a><a class="button secondary" href="https://github.com/PendulumPL">GitHub: PendulumPL</a></div></div>
+      <div class="author-card"><img class="author-photo" src="author-pawel-karolak.png" alt="Paweł Karolak — autor aplikacji Co Na Seans"><div><p class="eyebrow">Autor projektu</p><h2 id="autor-title">Paweł Karolak</h2><p>Łączę znajomość procesów e-commerce z praktycznym budowaniem narzędzi i automatyzacji. Co Na Seans jest projektem, na którym uczę się świadomego tworzenia produktu — od potrzeby użytkownika, przez iteracje i testy, po dystrybucję aplikacji.</p></div><div class="author-actions"><a class="button primary" href="https://www.linkedin.com/in/pawel-karolak-lodz/">Profil LinkedIn ↗</a><a class="button secondary" href="https://github.com/PendulumPL">GitHub: PendulumPL</a></div></div>
     </section>
   </main>
-  <footer><span>Seansownik · Paweł Karolak · 2026</span><span><a href="index.html">Portfolio główne</a> · <a href="privacy.html">Polityka prywatności</a> · <a href="mailto:pawel.karolak1996@gmail.com">Kontakt</a></span></footer>
+  <footer><span>Co Na Seans · Paweł Karolak · 2026</span><span><a href="index.html">Portfolio główne</a> · <a href="privacy.html">Polityka prywatności</a> · <a href="mailto:pawel.karolak1996@gmail.com">Kontakt</a></span></footer>
 </div>
 </body>
 </html>
