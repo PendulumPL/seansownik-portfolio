@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildWatchedNumbers, watchedTimestamp } from "../src/watchedOrder.mjs";
+import { parseBackupText } from "../src/backup.mjs";
+import { buildWatchedNumbers, orderLibrary, watchedTimestamp } from "../src/watchedOrder.mjs";
 
 test("najstarszy obejrzany tytuł dostaje numer 1", () => {
   const numbers = buildWatchedNumbers([
@@ -16,10 +17,28 @@ test("najstarszy obejrzany tytuł dostaje numer 1", () => {
   assert.equal(numbers.has("watchlist"), false);
 });
 
-test("stare dane używają updatedAt lub createdAt", () => {
+test("data dodania ma pierwszeństwo przed datą edycji, gdy brakuje daty obejrzenia", () => {
   assert.equal(watchedTimestamp({ watchedAt: 30, updatedAt: 20, createdAt: 10 }), 30);
-  assert.equal(watchedTimestamp({ updatedAt: 20, createdAt: 10 }), 20);
+  assert.equal(watchedTimestamp({ updatedAt: 20, createdAt: 10 }), 10);
   assert.equal(watchedTimestamp({ createdAt: 10 }), 10);
+  assert.equal(watchedTimestamp({ updatedAt: 20 }), 20);
+});
+
+test("po imporcie daty dodania i obejrzenia dają różne, stabilne porządki", () => {
+  const sample = [
+    { id: "edited", createdAt: 100, updatedAt: 600 },
+    { id: "recent", createdAt: 400, watchedAt: 400, updatedAt: 450 },
+    { id: "later-viewing", createdAt: 200, watchedAt: 500, updatedAt: 501 },
+    { id: "tie", createdAt: 200, updatedAt: 207 },
+    { id: "undated" }
+  ].map(item => ({ ...item, title: item.id, status: "watched", platform: "Max" }));
+  const { items } = parseBackupText(JSON.stringify({ version: 1, items: sample }));
+  const ids = (list) => list.map(item => item.id);
+  const watched = orderLibrary(items, "watched");
+  assert.deepEqual(ids(orderLibrary(items, "all")), ["recent", "later-viewing", "tie", "edited", "undated"]);
+  assert.deepEqual(ids(watched), ["later-viewing", "recent", "tie", "edited", "undated"]);
+  assert.deepEqual(watched.map(item => buildWatchedNumbers(items).get(item.id)), [5, 4, 3, 2, 1]);
+  assert.deepEqual(ids(items), ids(sample));
 });
 
 test("przy braku dat najstarszy wpis z dołu listy dostaje numer 1", () => {

@@ -1,6 +1,28 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mapSearchResults } from "../src/tmdbMapper.mjs";
+import { mapPolishWatchProviders, mapSearchResults } from "../src/tmdbMapper.mjs";
+
+test("dostępność wybiera Polskę i łączy darmowe oferty bez duplikatów", () => {
+  const provider = (id, name, logo) => ({ provider_id: id, provider_name: name, logo_path: logo });
+  const result = mapPolishWatchProviders({
+    US: { flatrate: [provider(9, "Tylko w USA")] },
+    PL: {
+      link: "https://www.themoviedb.org/movie/123/watch?locale=PL",
+      flatrate: [provider(8, "Netflix", "/netflix.jpg")],
+      free: [provider(10, "Darmowa telewizja")],
+      ads: [provider(10, "Darmowa telewizja"), provider(11, "Kanał reklamowy")],
+      rent: [provider(12, "Wypożyczalnia")],
+      buy: [provider(12, "Wypożyczalnia")]
+    }
+  });
+  assert.deepEqual(result.subscription, [{ id: 8, name: "Netflix", logo: "https://image.tmdb.org/t/p/w45/netflix.jpg" }]);
+  assert.deepEqual(result.free.map(({ id }) => id), [10, 11]);
+  assert.deepEqual(result.rent.map(({ id }) => id), [12]);
+  assert.deepEqual(result.buy.map(({ id }) => id), [12]);
+  assert.equal(result.link, "https://www.themoviedb.org/movie/123/watch?locale=PL");
+  assert.deepEqual(mapPolishWatchProviders(undefined), { link: null, subscription: [], free: [], rent: [], buy: [] });
+  assert.equal(mapPolishWatchProviders({ PL: { link: "https://www.themoviedb.org.example.com/" } }).link, null);
+});
 
 test("mapuje filmy i seriale oraz pomija inne typy", () => {
   const result = mapSearchResults([

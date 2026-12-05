@@ -1,38 +1,24 @@
-# Seansownik — szkic karty Google Play
-
-## Nazwa
-
-Seansownik
+# Co Na Seans — propozycja opisu w Google Play
 
 ## Krótki opis
 
-Prywatna lista filmów i seriali z ocenami, notatkami i platformami.
+Twoja lista filmów i seriali, pomysły na seans i repertuar kin.
 
 ## Pełny opis
 
-Seansownik pomaga uporządkować filmy i seriale, które już oglądasz albo chcesz zobaczyć później.
+Zapisuj filmy i seriale, które chcesz obejrzeć, oglądasz lub masz już za sobą. Dodaj ocenę i prywatną notatkę, a później wróć do tytułów z wybranej platformy.
 
-Wyszukaj tytuł, przypisz go do platformy i wybierz status: obejrzane, w trakcie lub do obejrzenia. Dodaj własną ocenę i krótką notatkę, a później filtruj listę według serwisu streamingowego.
+- Szukaj tytułów i czytaj opisy filmów, seriali oraz odcinków.
+- Losuj coś ze swojej listy do obejrzenia albo sprawdź polecane tytuły.
+- Zobacz, na jakich platformach dany tytuł jest dostępny w Polsce.
+- Sprawdź godziny seansów według miasta, dnia i kina oraz zobacz premiery.
+- Wybierz motyw, serwisy streamingowe i kinowego kompana.
+- Zrób kopię listy do pliku JSON i przywróć ją w razie zmiany urządzenia.
 
-Najważniejsze możliwości:
+Lista, oceny i notatki są zapisywane na urządzeniu. Aplikacja działa bez konta.
 
-- wyszukiwanie filmów i seriali,
-- trzy czytelne listy oglądania,
-- filtrowanie według platformy,
-- prywatne oceny i notatki,
-- numerowanie obejrzanych tytułów,
-- ręczna kopia zapasowa i jej przywracanie,
-- lokalne przechowywanie listy bez zakładania konta.
-
-Seansownik nie zawiera reklam i nie wymaga rejestracji.
+Informacje o filmach pochodzą z TMDB, a dane o dostępności streamingu z JustWatch. Zakres repertuaru zależy od miasta, daty i dostępnych danych.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-## Do uzupełnienia w Play Console
-
-- publiczna nazwa dewelopera: Paweł Karolak,
-- e-mail kontaktowy: przywrocwspomnienia@gmail.com,
-- adres polityki prywatności,
-- kategoria aplikacji,
-- grafika promocyjna 1024 × 500 px,
-- ikona sklepowa 512 × 512 px.
+[Polityka prywatności](https://pendulumpl.github.io/seansownik-portfolio/privacy.html)

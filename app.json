@@ -1,38 +1,18 @@
 {
   "expo": {
-    "name": "Seansownik",
+    "name": "Co Na Seans",
     "slug": "seansownik",
-    "version": "0.2.1",
-    "icon": "./assets/icon.png",
+    "version": "0.3.15",
+    "icon": "./assets/app-icon.png",
     "orientation": "portrait",
     "android": {
-      "package": "com.seansownik.app",
-      "versionCode": 11,
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.png",
-        "backgroundColor": "#171923"
-      },
-      "blockedPermissions": [
-        "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.SYSTEM_ALERT_WINDOW",
-        "android.permission.VIBRATE"
-      ]
+      "package": "pl.pendulum.seansownik",
+      "versionCode": 35
     },
     "userInterfaceStyle": "automatic",
     "platforms": [
       "android",
       "ios"
-    ],
-    "plugins": [
-      "expo-asset",
-      "expo-font"
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "d62e4c47-241c-47f1-8b91-0d26ba61fa6e"
-      }
-    },
-    "owner": "pendulumpl-apps"
+    ]
   }
 }

@@ -1,41 +1,17 @@
-# Audyt Google Play — Seansownik
+# Google Play — stan Co Na Seans
 
-Stan na 18 lipca 2026 r.
+## Pakiet Android 0.3.15
 
-## Już gotowe
+- Identyfikator `pl.pendulum.seansownik`, kod wersji 35 i docelowe API 36.
+- Sprawdzony lokalnie AAB przeznaczony do testów zamkniętych. Bieżący kod jest dostępny w repozytorium, a status dystrybucji wersji można sprawdzić w Konsoli Play.
+- Sprawdzona na emulatorze aktualizacja z 0.3.14 bez odinstalowania z zachowaniem testowego wpisu.
 
-- działająca aplikacja Android i stabilny identyfikator `com.seansownik.app`,
-- numer wersji i rosnący `versionCode`,
-- cztery pionowe zrzuty ekranu,
-- brak kont użytkowników, reklam i analityki,
-- lista oraz notatki przechowywane lokalnie,
-- ręczny eksport i import kopii danych,
-- testy automatyczne logiki aplikacji,
-- repozytorium bez tokenu TMDB i danych użytkowników.
+## Przeniesienie listy
 
-## Wymagane przed pierwszym wysłaniem
+Google Play aktualizuje istniejącą instalację w miejscu, jeśli zgadza się identyfikator aplikacji i podpis. W przypadku starszego APK o innym identyfikatorze lub podpisie użytkownik może wyeksportować listę do JSON ze starej aplikacji i wczytać plik w nowej.
 
-- konto Google Play Console i weryfikacja dewelopera,
-- produkcyjny klucz wysyłania zamiast klucza testowego Android Debug,
-- plik Android App Bundle (`.aab`),
-- usunięcie zbędnych uprawnień do pamięci i nakładek systemowych,
-- własna ikona aplikacji oraz grafika promocyjna,
-- publiczna polityka prywatności i formularz Data safety,
-- sekcja „O aplikacji” z logo i wymaganym tekstem TMDB,
-- opis krótki, opis pełny, kategoria i dane kontaktowe,
-- deklaracja grupy docelowej i klasyfikacja treści,
-- sprawdzenie praw do sposobu prezentowania nazw i logotypów platform.
+## Test zamknięty i deklaracje
 
-## Termin API
+Dla nowych kont osobistych Google opisuje warunek co najmniej 12 testerów zapisanych nieprzerwanie przez 14 dni przed wnioskiem o dostęp produkcyjny. [Wymagania testowania Google Play](https://support.google.com/googleplay/android-developer/answer/14151465?hl=pl)
 
-- Obecna wersja celuje w API 35.
-- Od 31 sierpnia 2026 r. nowe aplikacje i aktualizacje telefoniczne muszą celować w API 36.
-- Przed publikacją należy przejść z Expo SDK 53 do wersji obsługującej API 36 i ponownie przetestować interfejs Androida.
-
-## Test zamknięty
-
-Jeśli osobiste konto deweloperskie zostało utworzone po 13 listopada 2023 r., przed produkcją wymagany jest test zamknięty z co najmniej 12 testerami zapisanymi nieprzerwanie przez 14 dni.
-
-## Ważne dla obecnej testerki
-
-Aktualne APK jest podpisane kluczem testowym. Pierwsza prawidłowo podpisana wersja sklepowa może wymagać odinstalowania APK testowego. Przed tym testerka powinna wyeksportować kopię listy, a po instalacji wersji sklepowej ponownie ją wczytać.
+Formularz Bezpieczeństwo danych powinien odzwierciedlać rzeczywiste funkcje przesyłanej kompilacji. Przy ocenie pakietu Android uwzględnij katalog TMDB, zapytania o repertuar oraz diagnostykę biblioteki tłumaczeń Google ML Kit. [Informacje Google o danych ML Kit](https://developers.google.com/ml-kit/android-data-disclosure)

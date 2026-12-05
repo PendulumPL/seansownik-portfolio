@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#171923">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Co Na Seans — aplikacja mobilna Pawła Karolaka">
-  <meta property="og:description" content="Case study Co Na Seans: osobista lista filmów i seriali, TMDB, rekomendacje oraz pilotaż repertuaru kin w Łodzi.">
+  <meta property="og:description" content="Co Na Seans: prywatna lista filmów i seriali, rekomendacje, dostępność w streamingu oraz repertuar kin.">
   <meta property="og:image" content="https://pendulumpl.github.io/seansownik-portfolio/screenshots/co-na-seans-start.webp">
   <meta property="og:url" content="https://pendulumpl.github.io/seansownik-portfolio/seansownik.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -55,16 +55,16 @@
       <div class="section-head"><h2 id="historia-title">Mały problem, pełny produkt.</h2><p>Projekt zaczął się od potrzeby prowadzenia wspólnej, czytelnej listy. Kolejne funkcje powstawały podczas prawdziwego używania aplikacji i rozmów z testerką — nie z gotowej listy wymagań.</p></div>
       <div class="story-grid">
         <article class="story"><h3>Od pomysłu do instalowalnej aplikacji</h3><p>Co Na Seans wyszukuje tytuły w TMDB, zapisuje status oglądania, platformę, ocenę i notatkę. Dane zostają na telefonie, a użytkownik może sam wykonać kopię i później ją przywrócić. Projekt przeszedł od jednego dużego prototypu do MVP z wydzieloną logiką, testami, CI i produkcyjnym pakietem Android App Bundle.</p></article>
-        <div class="metrics" aria-label="Najważniejsze liczby projektu"><div class="metric"><strong>PL / EN</strong><span>języki aplikacji na Androida</span></div><div class="metric"><strong>3</strong><span>statusy oglądania i filtry platform</span></div><div class="metric"><strong>Łódź</strong><span>pilotaż zakładki Kino</span></div></div>
+        <div class="metrics" aria-label="Najważniejsze liczby projektu"><div class="metric"><strong>PL / EN</strong><span>języki aplikacji na Androida</span></div><div class="metric"><strong>3</strong><span>statusy oglądania i filtry platform</span></div><div class="metric"><strong>5</strong><span>motywów z różnymi kurtynami</span></div></div>
       </div>
     </section>
     <section id="ekrany" aria-labelledby="ekrany-title">
-      <div class="section-head"><h2 id="ekrany-title">Prawdziwe ekrany.</h2><p>Zrzuty z wersji testowej na Androidzie. Pokazują ekran Start, bibliotekę, losowanie oraz pilotaż zakładki Kino.</p></div>
+      <div class="section-head"><h2 id="ekrany-title">Ekrany aplikacji</h2><p>Start, biblioteka i losowanie na Androidzie oraz repertuar w przeglądarce na telefonie.</p></div>
       <div class="screens">
         <figure class="screen"><img src="screenshots/co-na-seans-start.webp" alt="Start z kinową kurtyną i propozycjami filmów" loading="lazy"><figcaption>Start</figcaption></figure>
         <figure class="screen"><img src="screenshots/co-na-seans-lista.webp" alt="Zapisane filmy i seriale na ekranie Moja lista" loading="lazy"><figcaption>Moja lista</figcaption></figure>
         <figure class="screen"><img src="screenshots/co-na-seans-losowanie.webp" alt="Propozycja filmu wylosowanego z listy" loading="lazy"><figcaption>Losowanie filmu</figcaption></figure>
-        <figure class="screen"><img src="screenshots/co-na-seans-kino.webp" alt="Zakładka Kino z repertuarem Łodzi i premierami" loading="lazy"><figcaption>Kino · pilotaż w Łodzi</figcaption></figure>
+        <figure class="screen"><img src="screenshots/co-na-seans-repertuar-web.webp" alt="Repertuar z filtrami miasta, daty i kina w przeglądarce" loading="lazy"><figcaption>Repertuar w przeglądarce</figcaption></figure>
       </div>
     </section>
     <section id="funkcje" aria-labelledby="funkcje-title">
@@ -72,12 +72,12 @@
       <div class="features">
         <article class="feature"><span class="number">01</span><h3>Wyszukiwanie</h3><p>Filmy i seriale z TMDB, polskie tytuły, rok produkcji, typ i plakat oraz obsługa braku wyników.</p></article>
         <article class="feature"><span class="number">02</span><h3>Własna biblioteka</h3><p>Status „Obejrzane”, „W trakcie” lub „Do obejrzenia”, ocena co pół punktu i prywatna notatka.</p></article>
-        <article class="feature"><span class="number">03</span><h3>Platformy</h3><p>Na Androidzie użytkownik wybiera swoje serwisy streamingowe. Może filtrować listę i losować tytuły z wybranych platform.</p></article>
+        <article class="feature"><span class="number">03</span><h3>Gdzie obejrzeć?</h3><p>W szczegółach filmu lub serialu widać oferty dostępne w Polsce. Własną listę można filtrować według wybranych platform.</p></article>
         <article class="feature"><span class="number">04</span><h3>Ochrona przed błędem</h3><p>Wykrywanie duplikatów, cofnięcie przypadkowego usunięcia i komunikaty o problemach z zapisem lub siecią.</p></article>
         <article class="feature"><span class="number">05</span><h3>Kopia danych</h3><p>Eksport listy do JSON oraz bezpieczny import, który najpierw sprawdza format i nie nadpisuje danych uszkodzonym plikiem.</p></article>
         <article class="feature"><span class="number">06</span><h3>Local-first</h3><p>Lista działa bez konta i pozostaje w pamięci telefonu. Internet jest potrzebny m.in. do wyszukiwania i pobierania danych o filmach. Wersja przeglądarkowa trzyma własną listę na urządzeniu.</p></article>
         <article class="feature"><h3>Co obejrzeć dziś?</h3><p>Android podpowiada filmy z TMDB na podstawie oglądanych tytułów albo losuje coś z listy do obejrzenia.</p></article>
-        <article class="feature"><h3>Kino w Łodzi</h3><p>W pilotażowej zakładce można przejść do godzin seansów na wybrany dzień i sprawdzić premiery w Polsce.</p></article>
+        <article class="feature"><h3>Kino</h3><p>Wybierz miasto, datę i kino, by zobaczyć repertuar i godziny seansów. Osobna zakładka pokazuje daty polskich premier.</p></article>
         <article class="feature"><h3>Kinowy kompan</h3><p>Użytkownik wybiera postać, a zapisane tytuły budują jego kinowy postęp.</p></article>
       </div>
     </section>
@@ -87,9 +87,9 @@
         <article class="decision"><h3>Dlaczego lokalny zapis?</h3><p>Brak logowania skraca drogę do pierwszego użycia i ogranicza ilość danych powierzanych autorowi. Kosztem jest brak automatycznej synchronizacji między urządzeniami.</p></article>
         <article class="decision"><h3>Po co testy?</h3><p>Testy chronią najbardziej ryzykowną logikę: import kopii, wykrywanie duplikatów, mapowanie TMDB oraz kolejność numerowania obejrzanych tytułów.</p></article>
         <article class="decision"><h3>Jak wykorzystałem AI?</h3><p>AI wspierało implementację, analizę błędów i refaktoryzację. Kierunek produktu, wybór funkcji, testowanie na urządzeniu i decyzje o kolejnych poprawkach wynikały z mojego procesu i informacji od użytkowniczki.</p></article>
-        <article class="decision limit"><h3>Co wymaga dalszej pracy?</h3><p>W przygotowaniu jest pięć motywów kolorystycznych z różnymi kurtynami. Kolejne testy obejmują wybór motywu po aktualizacji oraz czytelność interfejsu przy większej czcionce.</p></article>
+        <article class="decision limit"><h3>Co wymaga dalszej pracy?</h3><p>Sprawdzam działanie na fizycznych telefonach i przy większej czcionce. Liczba kin i seansów zależy od miasta, daty i dostępnych danych.</p></article>
       </div>
-      <div class="stack" aria-label="Technologie użyte w projekcie"><span class="pill">React Native</span><span class="pill">Expo</span><span class="pill">JavaScript</span><span class="pill">AsyncStorage</span><span class="pill">TMDB API</span><span class="pill">Node Test Runner</span><span class="pill">GitHub Actions</span><span class="pill">EAS Build</span></div>
+      <div class="stack" aria-label="Technologie użyte w projekcie"><span class="pill">React Native</span><span class="pill">Expo</span><span class="pill">React Native Web</span><span class="pill">AsyncStorage</span><span class="pill">IndexedDB</span><span class="pill">TMDB API</span><span class="pill">Gradle</span><span class="pill">GitHub Actions</span></div>
     </section>
     <section id="myszy" aria-labelledby="myszy-title">
       <div class="section-head"><h2 id="myszy-title">Myszy — spokojne rozliczenia we dwoje.</h2><p>Drugi projekt mobilny Pawła Karolaka: prywatna „norka” dla dwóch sparowanych osób, które chcą wiedzieć, kto co opłacił i ile zostało do wyrównania.</p></div>

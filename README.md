@@ -1,130 +1,53 @@
-# Seansownik
+# Co Na Seans
 
-Mobilna aplikacja na Androida do prowadzenia prywatnej listy filmów i seriali. Łączy wyszukiwanie w TMDB z lokalnym zapisem statusu oglądania, platformy, oceny i własnej notatki.
+Prywatna lista filmów i seriali Pawła Karolaka. Projekt zaczął się od papierowego notesu, w którym moja partnerka zapisywała tytuły. Dziś aplikacja pomaga też wybrać film na wieczór, sprawdzić jego dostępność lub znaleźć seans w kinie.
 
-**[Zobacz stronę projektu](https://pendulumpl.github.io/seansownik-portfolio/)** · [Polityka prywatności](https://pendulumpl.github.io/seansownik-portfolio/privacy.html)
+**[Otwórz aplikację w przeglądarce](https://seansownik-web-myszo.pabloxds.chatgpt.site/)** · [Co Na Seans w Google Play](https://play.google.com/store/apps/details?id=pl.pendulum.seansownik) · [Opis projektu w portfolio](https://pendulumpl.github.io/seansownik-portfolio/seansownik.html)
 
-> Działające MVP · 13 testów automatycznych · CI w GitHub Actions · produkcyjny pakiet Android App Bundle
+## Funkcje
 
-## Drugi projekt: Myszy
+- **Moja lista** z trzema statusami, własnymi ocenami, notatkami i filtrami platform.
+- **Start** z wyszukiwaniem w TMDB, propozycjami na dziś i losowaniem z listy do obejrzenia.
+- **Szczegóły tytułu** z opisem, odcinkami serialu, podobnymi tytułami i ofertami streamingu w Polsce z JustWatch przez TMDB.
+- **Kino** z wyborem miasta, daty i kina, aktualnymi godzinami seansów oraz premierami w Polsce.
+- **Personalizacja** z wyborem platform, motywu oraz kinowego kompana.
+- **Kopia listy** w pliku JSON, którą można wczytać na innym urządzeniu.
 
-[Myszy](https://github.com/PendulumPL/myszy-android) to osobna aplikacja Android do wspólnego rozliczania wydatków przez dwie sparowane osoby. Łączy synchronizację w Supabase z ochroną RLS, podziałem kwoty, avatarami, paragonami, importem kontrolnego PDF i historią wyrównań. [Pełne case study](https://pendulumpl.github.io/seansownik-portfolio/myszy.html)
+Lista i notatki są zapisywane lokalnie. Na Androidzie używam AsyncStorage, a w przeglądarce IndexedDB. Przeniesienie listy między nimi odbywa się przez plik kopii. Zasięg repertuaru zależy od danych źródłowych.
 
-Wersja testerska jest celowo spokojna i prywatna: odczyt powiadomień płatniczych pozostaje wyłączony i opisany jako funkcja kolejnego update'u. W dalszej roadmapie są także angielski interfejs, OCR paragonów oraz ewentualna nieinwazyjna monetyzacja bez śledzenia wydatków.
+## Ekrany aplikacji
 
-## Problem i rozwiązanie
+| Start na Androidzie | Moja lista na Androidzie | Repertuar w przeglądarce |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/co-na-seans-start.webp" alt="Start z kinową kurtyną i propozycjami filmów" width="230"> | <img src="docs/screenshots/co-na-seans-lista.webp" alt="Biblioteka filmów i seriali z filtrami" width="230"> | <img src="docs/screenshots/co-na-seans-repertuar-web.webp" alt="Repertuar z filtrami miasta, daty i kina" width="230"> |
 
-Projekt powstał z rzeczywistej potrzeby prowadzenia wspólnej, czytelnej listy tytułów. Zamiast rozbudowanego systemu kont aplikacja działa w modelu **local-first**: nie wymaga rejestracji, a lista i notatki pozostają na telefonie.
+## Kod i uruchomienie
 
-Użytkownik może znaleźć film lub serial w TMDB, przypisać go do jednej z trzech list, wybrać platformę, wystawić ocenę i dodać notatkę. Kopię danych można wyeksportować do pliku JSON i później bezpiecznie przywrócić.
+Repozytorium zawiera kod Androida **0.3.15 (35)** i portfolio publikowane przez GitHub Pages z katalogu `docs/`. Aplikacja przeglądarkowa działa pod adresem podanym powyżej.
 
-## Ekrany działającej aplikacji
+Do pracy z aplikacją użyj Node.js 22, Expo SDK 53 i React Native 0.79.2. Do kompilacji Androida potrzebne są również JDK 17 i Android SDK z API 36. Gradle używa NDK 27 zgodnie z konfiguracją projektu.
 
-| Biblioteka i lista do obejrzenia | Wyszukiwanie w TMDB |
-|:---:|:---:|
-| <img src="docs/screenshots/01-home-library.jpg" alt="Ekran główny z listą filmów i seriali" width="360"> | <img src="docs/screenshots/02-tmdb-search.jpg" alt="Wyniki wyszukiwania tytułu Diuna w TMDB" width="360"> |
-| **Filtrowanie według platformy** | **Ocena i prywatna notatka** |
-| <img src="docs/screenshots/03-platform-filter.png" alt="Lista obejrzanych tytułów dostępnych na Netflix" width="360"> | <img src="docs/screenshots/04-rating-and-note.png" alt="Edycja tytułu z oceną, notatką i platformą" width="360"> |
-
-## Najważniejsze funkcje
-
-- wyszukiwanie filmów i seriali przez TMDB API,
-- listy „Obejrzane”, „W trakcie” i „Do obejrzenia”,
-- filtrowanie według platformy streamingowej,
-- numerowanie obejrzanych tytułów globalnie i osobno dla każdej platformy,
-- oceny od 0,5 do 10 oraz prywatne notatki,
-- ręczne dodawanie tytułów i obsługa pozycji bez plakatu,
-- wykrywanie duplikatów z możliwością otwarcia istniejącego wpisu,
-- cofnięcie przypadkowego usunięcia,
-- eksport i walidowany import kopii danych w formacie JSON,
-- czytelne stany braku wyników oraz błędów sieci i lokalnego zapisu.
-
-## Moja rola i sposób pracy
-
-Prowadziłem projekt od rozpoznania potrzeby do instalowalnej wersji Android:
-
-- ustalałem zakres i priorytety funkcji,
-- projektowałem przebieg głównych scenariuszy użytkownika,
-- testowałem kolejne wersje na prawdziwym telefonie,
-- zbierałem uwagi testerki i zamieniałem je w poprawki,
-- integrowałem TMDB i lokalne przechowywanie danych,
-- przygotowałem testy, CI, dokumentację, stronę portfolio i build EAS.
-
-Narzędzia AI wspierały mnie przy implementacji, analizie błędów i refaktoryzacji. Decyzje produktowe, weryfikacja działania oraz odpowiedzialność za końcowy rezultat pozostawały po mojej stronie. Repozytorium pokazuje zarówno działające rozwiązanie, jak i znane ograniczenia — nie przedstawia MVP jako gotowego systemu dla milionów użytkowników.
-
-## Technologie
-
-- React Native 0.81,
-- Expo SDK 54 i EAS Build,
-- React 19,
-- JavaScript,
-- AsyncStorage,
-- TMDB API,
-- Node.js Test Runner,
-- GitHub Actions.
-
-## Architektura i decyzje
-
-Aplikacja działa w modelu local-first. AsyncStorage przechowuje bibliotekę na urządzeniu, a TMDB służy wyłącznie do pobierania metadanych podczas wyszukiwania.
-
-Ryzykowna logika została wydzielona z interfejsu do testowalnych modułów:
-
-- **src/tmdb.js** i **src/tmdbMapper.mjs** — zapytania oraz mapowanie odpowiedzi TMDB,
-- **src/storage.js** — lokalny odczyt i zapis,
-- **src/backup.mjs** — walidacja importowanej kopii,
-- **src/duplicates.mjs** — wykrywanie powtórzonych pozycji,
-- **src/watchedOrder.mjs** — kolejność i numerowanie obejrzanych tytułów.
-
-Więcej informacji zawiera [dokumentacja architektury](docs/architecture.md).
-
-## Kontrola jakości
-
-- 13 testów logiki mapowania TMDB, importu kopii, numerowania i duplikatów,
-- GitHub Actions uruchamia instalację, testy oraz eksport Android dla pull requestów,
-- wcześniejsze zapytanie wyszukiwania jest anulowane po zmianie frazy,
-- błędy sieci i lokalnego zapisu są pokazywane użytkownikowi,
-- uszkodzona kopia nie zastępuje istniejącej biblioteki,
-- repozytorium nie zawiera tokenu TMDB, danych użytkowników ani klucza podpisującego Android.
-
-## Uruchomienie lokalne
-
-Wymagane są Node.js oraz bezpłatny token TMDB Read Access.
-
-~~~bash
-npm install
-copy .env.example .env
-npm run start
-~~~
-
-W pliku .env ustaw:
-
-~~~env
-EXPO_PUBLIC_TMDB_TOKEN=twoj_token_tmdb
-~~~
-
-Plik .env jest ignorowany przez Git. Wartość EXPO_PUBLIC_* trafia do aplikacji klienckiej, dlatego nie należy traktować jej jak sekretu produkcyjnego. Rozwiązanie wymagające ukrycia poświadczeń potrzebowałoby własnego backendu.
-
-### Polecenia
-
-~~~bash
-npm run start
-npm run android
-npm run ios
+```bash
+npm ci
+cp .env.example .env
 npm test
-~~~
+npm run android
+```
 
-## Świadome ograniczenia i dalszy rozwój
+W PowerShell zamiast `cp` można użyć `Copy-Item .env.example .env`. W `.env` ustaw własny `EXPO_PUBLIC_TMDB_TOKEN`, aby uruchomić wyszukiwanie i szczegóły. Expo dołącza wartość `EXPO_PUBLIC_*` do kodu klienta. Pusta wartość wystarcza do uruchomienia testów i eksportu JS. Sekrety serwera oraz klucz przesyłania Google Play przechowuj osobno.
 
-- główny ekran nadal jest zbyt dużym komponentem,
-- projekt korzysta z JavaScript zamiast TypeScript,
-- testy obejmują logikę, ale jeszcze nie interfejs,
-- dane nie synchronizują się automatycznie między urządzeniami,
-- ręczna kopia JSON zastępuje obecnie automatyczny backup.
+Tłumaczenie opisów przez ML Kit korzysta z modułu natywnego w katalogu `android/`. Tryb deweloperski Android używa standardowego lokalnego podpisu debug, który Gradle może wygenerować przy pierwszej kompilacji.
 
-Najbliższy techniczny krok to podział App.js na mniejsze komponenty i hooki, a następnie migracja do TypeScript oraz dodanie testów komponentów.
+## Weryfikacja
+
+GitHub Actions instaluje zależności, uruchamia testy Node.js i eksportuje aplikację przez Expo. Przeszło 57 testów. Na odizolowanym emulatorze sprawdziłem aktualizację z 0.3.14 z zachowaniem wpisu, zmianę miasta, daty i kina oraz dostępność filmu w streamingu. Osobną próbą pozostaje aktualizacja na fizycznym telefonie.
+
+[Architektura aplikacji](docs/architecture.md) · [Stan testów Google Play](docs/google-play-audit.md) · [Polityka prywatności](https://pendulumpl.github.io/seansownik-portfolio/privacy.html)
 
 ## Autor
 
-**Paweł Karolak** · [LinkedIn](https://www.linkedin.com/in/pawel-karolak-lodz/) · [GitHub: PendulumPL](https://github.com/PendulumPL)
+**Paweł Karolak** · [Portfolio](https://pendulumpl.github.io/seansownik-portfolio/) · [LinkedIn](https://www.linkedin.com/in/pawel-karolak-lodz/) · [GitHub](https://github.com/PendulumPL)
 
-Kontakt: [przywrocwspomnienia@gmail.com](mailto:przywrocwspomnienia@gmail.com)
+Ustalałem kierunek projektu, testowałem kolejne wersje i wprowadzałem poprawki po uwagach testerki. Narzędzia AI wspierały implementację i analizę błędów.
+
+[Myszy](https://github.com/PendulumPL/myszy-android) to mój osobny projekt do wspólnego rozliczania wydatków. [Opis projektu Myszy](https://pendulumpl.github.io/seansownik-portfolio/myszy.html)
